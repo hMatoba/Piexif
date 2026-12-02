@@ -143,7 +143,7 @@ TAGS = {
                50725: {'name': 'ReductionMatrix1', 'type': TYPES.SRational},
                50726: {'name': 'ReductionMatrix2', 'type': TYPES.SRational},
                50727: {'name': 'AnalogBalance', 'type': TYPES.Rational},
-               50728: {'name': 'AsShotNeutral', 'type': TYPES.Short},
+               50728: {'name': 'AsShotNeutral', 'type': TYPES.Rational},
                50729: {'name': 'AsShotWhiteXY', 'type': TYPES.Rational},
                50730: {'name': 'BaselineExposure', 'type': TYPES.SRational},
                50731: {'name': 'BaselineNoise', 'type': TYPES.Rational},

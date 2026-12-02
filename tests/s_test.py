@@ -396,6 +396,14 @@ class ExifTests(unittest.TestCase):
         )
 
 
+    def test_dump_and_load_as_shot_neutral(self):
+        as_shot_neutral = ((1000, 1693), (1000, 990), (1000, 1442))
+        exif_dict = {"0th": {ImageIFD.AsShotNeutral: as_shot_neutral}}
+        exif_bytes = piexif.dump(exif_dict)
+        loaded = piexif.load(exif_bytes)
+        self.assertEqual(loaded["0th"][ImageIFD.AsShotNeutral], as_shot_neutral)
+
+
     def test_roundtrip_files(self):
         files = glob.glob(os.path.join("tests", "images", "r_*.jpg"))
         for input_file in files:
