@@ -660,6 +660,24 @@ class UTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             er.convert_value((None, None, None, None))
 
+    def test_load_out_of_bounds_ifd_pointer(self):
+        zeroth_ifd = (
+            b"\x00\x01"
+            + struct.pack(">HHII", ImageIFD.ExifTag, 4, 1, 26)
+            + b"\x00\x00\x00\x00"
+        )
+        exif_ifd = (
+            b"\x00\x01"
+            + struct.pack(">HHII", ExifIFD.InteroperabilityTag, 4, 1, 9999)
+        )
+        tiff = b"MM\x00\x2a\x00\x00\x00\x08" + zeroth_ifd + exif_ifd
+        exif = piexif.load(tiff)
+        self.assertEqual(exif["Interop"], {})
+
+        truncated_zeroth = b"MM\x00\x2a\x00\x00\x01\x00"
+        exif_truncated = piexif.load(truncated_zeroth)
+        self.assertEqual(exif_truncated["0th"], {})
+
     def test_split_into_segments_fail1(self):
         with self.assertRaises(InvalidImageDataError):
             _common.split_into_segments(b"I'm not JPEG")
