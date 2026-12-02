@@ -239,6 +239,12 @@ class ExifTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             piexif.dump(exif_dict)
 
+    def test_dump_interop_without_exif(self):
+        exif_dict = {"Interop": INTEROP_IFD}
+        exif_bytes = piexif.dump(exif_dict)
+        loaded = piexif.load(exif_bytes)
+        self.assertDictEqual(INTEROP_IFD, loaded["Interop"])
+
 # load and dump ------
     def test_dump_and_load(self):
         exif_dict = {"0th":ZEROTH_IFD, "Exif":EXIF_IFD, "GPS":GPS_IFD}
