@@ -395,6 +395,14 @@ class ExifTests(unittest.TestCase):
             zeroth_ifd[ImageIFD.ZZZTestDFloat]
         )
 
+    def test_dump_and_load_timezone_offset(self):
+        """TimeZoneOffset (tag 34858) is SSHORT and allows negative hour offsets."""
+        for value in (-12, -5, 0, 11, (-5, -4)):
+            exif_dict = {"0th": {ImageIFD.TimeZoneOffset: value}}
+            exif_bytes = piexif.dump(exif_dict)
+            exif = piexif.load(exif_bytes)
+            self.assertEqual(value, exif["0th"][ImageIFD.TimeZoneOffset])
+
 
     def test_roundtrip_files(self):
         files = glob.glob(os.path.join("tests", "images", "r_*.jpg"))
